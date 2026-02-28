@@ -58,6 +58,8 @@ function ENT:CreateParticleEffect(...)
 	if not shouldSimulate then
 		return
 	end
+	---Why hook onto this instead of `OnEntityCreated`?
+	---`OnEntityCreated`/`EntityRemoved` cannot detect `CNewParticleEffect`
 
 	---@type CNewParticleEffect
 	local particle = self:particleconcommands_CreateParticleEffect(...)
